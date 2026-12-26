@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Kuytu Kahve Menü</title>
-<meta name="claude:search" content="Hayali bir mahalle kafesi için masadaki müşterinin telefonunda açılan QR menü demosu. Kategori sekmeleri, ürün detayında içerik, 14 alerjen, kalori ve porsiyon bilgisi, Türkçe, İngilizce ve Arapça dil seçeneği, alerjen filtresi, siparişe ekleme, garson ve hesap çağırma var. Kafe sahibi panelinde fiyatları güncelleyen e-tablo ve gelen siparişleri gösteren garson ekranı simüle edilir.">
+<meta name="claude:search" content="Hayali bir mahalle kafesi için masadaki müşterinin telefonunda açılan QR menü demosu. Kategori sekmeleri, ürün detayında içerik, 14 alerjen, kalori ve porsiyon bilgisi, Türkçe, İngilizce ve Arapça dil seçeneği, alerjen filtresi, siparişe ekleme var. Kafe sahibi panelinde fiyatları güncelleyen e-tablo ve gelen siparişleri gösteren garson ekranı simüle edilir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap&subset=latin-ext">
 <style>
@@ -39,16 +39,11 @@ h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.1;lette
 .langs button{min-height:40px;min-width:44px;padding:0 10px;border:0;border-radius:99px;background:none;font-weight:700;color:var(--mute)}
 .langs button.on{background:var(--latte);color:var(--ink)}
 [dir=rtl] .it,[dir=rtl] .dh{text-align:right}
-.calls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 </style>
 <header class="top wrap">
   <div class="row">
     <div><h1>Kuytu Kahve</h1><p class="where" id="masaTxt">Masa 4</p></div>
     <div class="langs" id="langs" role="group" aria-label="Dil / Language / اللغة"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar" lang="ar">عربي</button></div>
-  </div>
-  <div class="calls">
-    <button class="btn ghost" type="button" data-call="garson" data-tr="Garson çağır" data-en="Call a server" data-ar="استدعاء النادل">Garson çağır</button>
-    <button class="btn ghost" type="button" data-call="hesap" data-tr="Hesabı iste" data-en="Ask for the bill" data-ar="طلب الحساب">Hesabı iste</button>
   </div>
 </header>
 
@@ -189,7 +184,7 @@ textarea{width:100%;min-height:70px;margin-top:12px;padding:10px 12px;border:1.5
     <div class="scroll"><table class="grid"><thead><tr><th>Kategori</th><th>Ürün</th><th>Fiyat (₺)</th><th>Durum</th><th>Kalori</th><th>Alerjenler</th></tr></thead><tbody id="gb"></tbody></table></div>
   </div>
   <div class="sb" id="pWaiter" hidden>
-    <p class="phelp">Gerçek kurulumda siparişler ve çağrılar kasadaki tablete ya da garsonun telefonuna düşer. Bu demoda menüden gönderdiğiniz siparişler burada görünür.</p>
+    <p class="phelp">Gerçek kurulumda siparişler kasadaki tablete ya da garsonun telefonuna düşer. Bu demoda menüden gönderdiğiniz siparişler burada görünür.</p>
     <div id="evs"></div>
   </div>
   <div class="sf"><button class="btn" type="button" id="rst">Demoyu sıfırla</button><button class="btn pri" type="button" data-close>Menüye dön</button></div>
@@ -277,7 +272,7 @@ const UI={
  none:['14 alerjenden hiçbirini içermez','None of the 14 listed allergens','لا يحتوي على أي من مسببات الحساسية الأربعة عشر'],
  close:['Kapat','Close','إغلاق'],done:['Tamam','Done','تم'],add:['Siparişe ekle','Add to order','أضف إلى الطلب'],
  total:['Toplam','Total','المجموع'],emptyCart:['Siparişiniz boş. Eklemek için bir ürüne dokunun.','Your order is empty. Tap an item to add it.','طلبك فارغ. المس أي صنف لإضافته.'],
- added:['Siparişinize eklendi','Added to your order','أُضيف إلى طلبك'],billT:['Hesabınız geliyor','The bill is on its way','الحساب في الطريق إليك'],callT:['Garsonumuz geliyor','A server is on the way','النادل في الطريق إليك'],
+ added:['Siparişinize eklendi','Added to your order','أُضيف إلى طلبك'],
  sent:['Siparişiniz iletildi. Garsonumuz masanızda onaylayacak.','Order sent. Your server will confirm it at the table.','تم إرسال طلبك. سيؤكده النادل على طاولتك.'],
  minus:['Bir azalt','Remove one','إزالة واحد'],plus:['Bir ekle','Add one','إضافة واحد'],
  person:['1 kişilik','1 person','لشخص واحد'],vegan:['vegan','vegan','نباتي'],yeni:['yeni','new','جديد']};
@@ -351,7 +346,7 @@ function addEvent(e){events.unshift({...e,at:new Date(),done:false});renderBadge
 function renderBadge(){const u=Math.max(0,events.length-seen);[$('badge'),$('badge2')].forEach(b=>{b.hidden=!u;b.textContent=u})}
 function renderEvents(){
   const hm=d=>d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-  $('evs').innerHTML=events.length?events.map((e,x)=>`<div class="ev${e.done?' done':''}${x<events.length-seen?' new':''}"><header><span>Masa ${esc(e.masa)}: ${e.type==='order'?'Sipariş':e.type==='hesap'?'Hesap istiyor':'Garson çağırıyor'}</span><small>${hm(e.at)}</small></header>${e.type==='order'?`<ul>${e.lines.map(l=>`<li>${l.q} × ${esc(l.n)}</li>`).join('')}</ul>${e.note?`<small>Not: ${esc(e.note)}</small><br>`:''}<small>Toplam ${tl(e.total)}</small>`:''}${e.done?'':`<br><button class="btn" type="button" data-done="${x}">Tamamlandı</button>`}</div>`).join(''):'<p class="empty">Henüz sipariş ya da çağrı yok. Menüden bir sipariş gönderin ya da "Garson çağır"a dokunun.</p>';
+  $('evs').innerHTML=events.length?events.map((e,x)=>`<div class="ev${e.done?' done':''}${x<events.length-seen?' new':''}"><header><span>Masa ${esc(e.masa)}: Sipariş</span><small>${hm(e.at)}</small></header>${e.type==='order'?`<ul>${e.lines.map(l=>`<li>${l.q} × ${esc(l.n)}</li>`).join('')}</ul>${e.note?`<small>Not: ${esc(e.note)}</small><br>`:''}<small>Toplam ${tl(e.total)}</small>`:''}${e.done?'':`<br><button class="btn" type="button" data-done="${x}">Tamamlandı</button>`}</div>`).join(''):'<p class="empty">Henüz sipariş yok. Menüden bir sipariş gönderin.</p>';
   seen=events.length;renderBadge();
 }
 function renderGrid(){
@@ -381,7 +376,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#addOne')){const k=+e.target.closest('#addOne').dataset.k;setQty(k,1);hide();toast(T('added'));return}
   if(e.target.closest('[data-close]')){hide();return}
   if(e.target.classList.contains('ov')){hide();return}
-  const c=e.target.closest('[data-call]');if(c){addEvent({type:c.dataset.call,masa});toast(T(c.dataset.call==='hesap'?'billT':'callT'));return}
   const d=e.target.closest('[data-done]');if(d){events[+d.dataset.done].done=true;renderEvents();return}
   const p=e.target.closest('.ptab');if(p){panelTab(p.dataset.p);return}
 });
