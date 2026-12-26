@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Kuytu Kahve Menü</title>
-<meta name="claude:search" content="Hayali bir mahalle kafesi için masadaki müşterinin telefonunda açılan QR menü demosu. Kategori sekmeleri, ürün detayında içerik, 14 alerjen, kalori ve porsiyon bilgisi, Türkçe, İngilizce ve Arapça dil seçeneği, alerjen filtresi, siparişe ekleme var. Kafe sahibi panelinde fiyatları güncelleyen e-tablo ve gelen siparişleri gösteren garson ekranı simüle edilir.">
+<meta name="claude:search" content="Hayali bir mahalle kafesi için masadaki müşterinin telefonunda açılan QR menü demosu. Kategori sekmeleri, ürün detayında içerik, 14 alerjen, kalori ve porsiyon bilgisi, Türkçe, İngilizce ve Arapça dil seçeneği ve alerjen filtresi var. Kafe sahibi panelinde fiyatları güncelleyen e-tablo simüle edilir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap&subset=latin-ext">
 <style>
@@ -14,7 +14,7 @@
    PICTURE çizim yok; masadaki müşteri için menü listesi ekranın kendisi
    COLOUR köpük #fffdfa, espresso #241a14, mocha #7a4f35, latte #f1e7dc, uyarı #b3412a
    TYPE Source Sans 3, 400/600/700
-   LAYOUT ortada 600px tek sütun; başlık, sekmeler, filtre, liste; altta sabit sipariş çubuğu */
+   LAYOUT ortada 600px tek sütun; başlık, sekmeler, filtre, liste */
 :root{color-scheme:light;--bg:#fffdfa;--ink:#241a14;--mocha:#7a4f35;--latte:#f1e7dc;--line:#e6dbcf;--mute:#5e4f45;--warn:#b3412a;--ok:#4f7a4a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 'Source Sans 3','Noto Sans Arabic',system-ui,sans-serif;overflow-x:clip}
@@ -42,7 +42,7 @@ h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.1;lette
 </style>
 <header class="top wrap">
   <div class="row">
-    <div><h1>Kuytu Kahve</h1><p class="where" id="masaTxt">Masa 4</p></div>
+    <div><h1>Kuytu Kahve</h1><p class="where" data-tr="Menü" data-en="Menu" data-ar="القائمة">Menü</p></div>
     <div class="langs" id="langs" role="group" aria-label="Dil / Language / اللغة"><button type="button" data-l="tr">TR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar" lang="ar">عربي</button></div>
   </div>
 </header>
@@ -83,7 +83,6 @@ h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.1;lette
 .has{grid-column:1/-1;margin-top:6px;color:var(--warn);font-size:15px;font-weight:700}
 .it.out .nm,.it.out .ds,.it.out .meta{opacity:.45}
 .it.out .pr{font-size:15px;color:var(--warn)}
-.qty{grid-column:1/-1;margin-top:6px;font-size:14px;font-weight:700;color:var(--ok)}
 .flash .pr{animation:fl 1.4s ease-out}
 @keyframes fl{0%{background:var(--latte)}100%{background:transparent}}
 .thumb{grid-column:1/-1;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:10px}
@@ -93,9 +92,7 @@ h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.1;lette
 <style>
 .card{background:var(--latte);border-radius:16px;padding:16px 20px;margin-top:18px;font-size:16px}
 .card p{margin:0 0 4px}
-.foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-block:18px 120px;color:var(--mute);font-size:14px}
-.badge[hidden]{display:none}
-.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--warn);color:#fff;font-size:13px;margin-left:6px}
+.foot{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-block:18px 40px;color:var(--mute);font-size:14px}
 </style>
 <section class="wrap">
   <div class="card">
@@ -106,18 +103,8 @@ h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.1;lette
 </section>
 <div class="wrap foot">
   <span><span id="upd"></span><br>Örnek demo: Kuytu Kahve hayali bir kafedir. Ürünler, fiyatlar, içerik, alerjen ve kalori değerleri örnektir; gerçek kurulumda işletmenin kendi tariflerine göre girilir.</span>
-  <button class="btn ghost" id="openPanel" type="button">Kafe sahibi paneli (demo)<span class="badge" id="badge" hidden>0</span></button>
+  <button class="btn ghost" id="openPanel" type="button">Kafe sahibi paneli (demo)</button>
 </div>
-
-<style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
-.bar button{display:flex;justify-content:space-between;align-items:center;width:min(560px,100%);margin:0 auto;min-height:54px;padding:0 20px;border-radius:99px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;box-shadow:0 6px 18px rgba(36,26,20,.25)}
-.bar[hidden]{display:none}
-.toast{position:fixed;left:50%;bottom:90px;z-index:30;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;width:max-content;max-width:calc(100% - 32px);text-align:center;animation:pop .25s ease-out}
-@keyframes pop{from{opacity:0;transform:translate(-50%,10px)}}
-</style>
-<div class="bar" id="bar" hidden><button type="button" id="openCart"><span id="barL">Siparişim</span><span id="barR"></span></button></div>
-<div id="toastBox"></div>
 
 <style>
 .ov{position:fixed;inset:0;z-index:20;background:rgba(40,28,20,.45);display:none;align-items:flex-end;justify-content:center}
@@ -141,23 +128,11 @@ h1{margin:0;font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.1;lette
 .alg{border:1.5px solid var(--line);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600}
 .alg.hit{border-color:var(--warn);color:var(--warn)}
 .none{color:var(--ok);font-weight:600}
-.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:99px;margin-right:auto}
-.step button{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:700}
-.step span{min-width:28px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.cl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.cl .p{white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
-.cl .step{margin:0}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:19px;padding-top:12px}
-textarea{width:100%;min-height:70px;margin-top:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;resize:vertical}
 .empty{color:var(--mute);padding:20px 0}
 </style>
 <div class="ov" id="ovD" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="sheet"><div class="sb" id="dBody"></div><div class="sf" id="dFoot"></div></div></div>
-<div class="ov" id="ovC" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="sheet"><div class="sb"><h3 id="cT" style="margin:0 0 6px;font-size:24px" data-tr="Siparişim" data-en="My order" data-ar="طلبي">Siparişim</h3><div id="cBody"></div><textarea id="note" data-ph-tr="Not ekleyin, örneğin: şekersiz, yulaf sütüyle" data-ph-en="Add a note, e.g. no sugar, oat milk" data-ph-ar="أضف ملاحظة، مثلاً: بدون سكر، مع حليب الشوفان" placeholder="Not ekleyin, örneğin: şekersiz, yulaf sütüyle"></textarea></div><div class="sf"><button class="btn" type="button" data-close data-tr="Menüye dön" data-en="Back to menu" data-ar="العودة إلى القائمة">Menüye dön</button><button class="btn pri" type="button" id="send" data-tr="Siparişi gönder" data-en="Send order" data-ar="إرسال الطلب">Siparişi gönder</button></div></div></div>
 
 <style>
-.ptabs{display:flex;gap:6px;padding:14px 20px 0;border-bottom:1px solid var(--line)}
-.ptab{min-height:44px;padding:0 14px;border:0;background:none;font-weight:700;color:var(--mute);border-bottom:3px solid transparent}
-.ptab.on{color:var(--ink);border-color:var(--ink)}
 .phelp{margin:0 0 10px;color:var(--mute);font-size:15px;max-width:62ch}
 .gbar{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;font-weight:700}
 .gbar i{width:14px;height:18px;border-radius:2px;background:#0f9d58;display:inline-block}
@@ -168,32 +143,19 @@ textarea{width:100%;min-height:70px;margin-top:12px;padding:10px 12px;border:1.5
 .grid td.c{color:var(--mute);font-size:13px}
 .grid input,.grid select{font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .grid input{width:6em;text-align:right}
-.ev{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.ev.new{border-color:var(--warn)}
-.ev header{display:flex;justify-content:space-between;gap:10px;font-weight:700}
-.ev ul{margin:6px 0;padding-left:18px}
-.ev small{color:var(--mute)}
-.ev .btn{min-height:38px;margin-top:6px}
-.ev.done{opacity:.5}
 </style>
 <div class="ov" id="ovP" role="dialog" aria-modal="true" aria-label="Kafe sahibi paneli"><div class="sheet">
-  <div class="ptabs"><button class="ptab on" type="button" data-p="sheet">E-tablo</button><button class="ptab" type="button" data-p="waiter">Garson ekranı <span class="badge" id="badge2" hidden>0</span></button></div>
   <div class="sb" id="pSheet">
     <p class="phelp">Gerçekte bu tablo Google E-Tablolar'da durur. Sahibi telefonundan fiyatı değiştirir ya da ürünü "Tükendi" yapar, menü kendiliğinden güncellenir. İçerik, alerjen ve kalori de aynı tablodaki sütunlardan gelir.</p>
     <div class="gbar"><i></i>Kuytu Kahve menü</div>
     <div class="scroll"><table class="grid"><thead><tr><th>Kategori</th><th>Ürün</th><th>Fiyat (₺)</th><th>Durum</th><th>Kalori</th><th>Alerjenler</th></tr></thead><tbody id="gb"></tbody></table></div>
-  </div>
-  <div class="sb" id="pWaiter" hidden>
-    <p class="phelp">Gerçek kurulumda siparişler kasadaki tablete ya da garsonun telefonuna düşer. Bu demoda menüden gönderdiğiniz siparişler burada görünür.</p>
-    <div id="evs"></div>
   </div>
   <div class="sf"><button class="btn" type="button" id="rst">Demoyu sıfırla</button><button class="btn pri" type="button" data-close>Menüye dön</button></div>
 </div></div>
 
 <script>
 {
-/* Gerçek kurulumda: Google E-Tablo > Dosya > Paylaş > Web'de yayınla > CSV bağlantısı buraya.
-   Masa numarası her masanın QR'ında adresin sonuna yazılır: ...#masa-4 */
+/* Gerçek kurulumda: Google E-Tablo > Dosya > Paylaş > Web'de yayınla > CSV bağlantısı buraya. */
 const CFG={sheetCsv:''};
 const CATS=[
  {id:'sicak',tr:'Sıcak kahveler',en:'Hot coffee'},
@@ -264,29 +226,28 @@ const CATAR={sicak:'القهوة الساخنة',soguk:'المشروبات ال�
 const ALGAR={gl:'الغلوتين',ka:'القشريات',yu:'البيض',ba:'السمك',yf:'الفول السوداني',so:'الصويا',su:'الحليب',sk:'المكسرات',ke:'الكرفس',ha:'الخردل',se:'السمسم',sl:'الكبريتيت',ab:'الترمس',ym:'الرخويات'};
 /* Arayüz metinleri: [Türkçe, English, العربية] */
 const UI={
- masa:['Masa','Table','طاولة'],filter:['Alerjen filtresi','Allergen filter','فلتر مسببات الحساسية'],
- soldout:['Tükendi','Sold out','نفد'],contains:['İçerir','Contains','يحتوي على'],inorder:['Siparişinizde','In your order','في طلبك'],
+ filter:['Alerjen filtresi','Allergen filter','فلتر مسببات الحساسية'],
+ soldout:['Tükendi','Sold out','نفد'],contains:['İçerir','Contains','يحتوي على'],
  emptyCat:['Bu kategoride henüz ürün yok.','No items in this category yet.','لا توجد أصناف في هذا القسم بعد.'],
- myorder:['Siparişim','My order','طلبي'],updated:['Fiyatlar güncellendi: ','Prices updated on ','تم تحديث الأسعار: '],
+ updated:['Fiyatlar güncellendi: ','Prices updated on ','تم تحديث الأسعار: '],
  portion:['Porsiyon','Portion','الحصة'],energy:['Enerji','Energy','الطاقة'],ing:['İçindekiler','Ingredients','المكونات'],alg:['Alerjenler','Allergens','مسببات الحساسية'],
  none:['14 alerjenden hiçbirini içermez','None of the 14 listed allergens','لا يحتوي على أي من مسببات الحساسية الأربعة عشر'],
- close:['Kapat','Close','إغلاق'],done:['Tamam','Done','تم'],add:['Siparişe ekle','Add to order','أضف إلى الطلب'],
- total:['Toplam','Total','المجموع'],emptyCart:['Siparişiniz boş. Eklemek için bir ürüne dokunun.','Your order is empty. Tap an item to add it.','طلبك فارغ. المس أي صنف لإضافته.'],
- added:['Siparişinize eklendi','Added to your order','أُضيف إلى طلبك'],
- sent:['Siparişiniz iletildi. Garsonumuz masanızda onaylayacak.','Order sent. Your server will confirm it at the table.','تم إرسال طلبك. سيؤكده النادل على طاولتك.'],
- minus:['Bir azalt','Remove one','إزالة واحد'],plus:['Bir ekle','Add one','إضافة واحد'],
+ close:['Kapat','Close','إغلاق'],
+ 
+ 
+ 
+ 
  person:['1 kişilik','1 person','لشخص واحد'],vegan:['vegan','vegan','نباتي'],yeni:['yeni','new','جديد']};
 const toObj=r=>{const x=AR[r[1]]||[];return {c:r[0],n:r[1],ne:r[2],d:r[3],de:r[4],p:+r[5],t:r[6],s:r[7],por:r[8],kcal:r[9],ing:r[10],inge:r[11],a:r[12].slice(),img:r[13],na:r[14]||x[0]||'',da:r[15]||x[1]||'',inga:r[16]||x[2]||''}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const tl=n=>n.toLocaleString('tr-TR')+' ₺';
-let items=BASE.map(toObj),lang='tr',cur='sicak',updated=new Date(2026,11,9),avoid=new Set(),cart={},events=[],seen=0,open=null,masa='4';
+let items=BASE.map(toObj),lang='tr',cur='sicak',updated=new Date(2026,11,9),avoid=new Set();
 const LI=lang=>lang==='en'?1:lang==='ar'?2:0;
 const L=(tr,en,ar)=>lang==='ar'?(ar||en||tr):lang==='en'?(en||tr):tr;
 const T=k=>UI[k][LI(lang)];
 const AN=k=>!ALG[k]?k:lang==='ar'?ALGAR[k]:ALG[k][lang==='en'?1:0];
 const POR=v=>v==='1 kişilik'?T('person'):v;
-try{const m=location.hash.match(/^#masa-(\w{1,4})$/);if(m)masa=m[1]}catch(e){}
 
 function renderTabs(){
   $('tabs').innerHTML=CATS.filter(c=>items.some(i=>i.c===c.id)).map(c=>`<button class="tab${c.id===cur?' on':''}" role="tab" aria-selected="${c.id===cur}" data-c="${c.id}" type="button">${esc(L(c.tr,c.en,CATAR[c.id]))}</button>`).join('');
@@ -304,58 +265,32 @@ function renderList(changed){
     const pr=i.s?tl(i.p):T('soldout');
     const hit=i.a.filter(a=>avoid.has(a));
     const meta=[POR(i.por),i.kcal!==''&&i.kcal!=null?`${i.kcal} kcal`:''].filter(Boolean).map(v=>`<bdi>${esc(v)}</bdi>`).join(lang==='ar'?'، ':', ');
-    return `<button class="it${i.s?'':' out'}${changed===k?' flash':''}" type="button" data-k="${k}">${i.img?`<img class="thumb" src="${esc(i.img)}" alt="">`:''}<span class="nm">${esc(L(i.n,i.ne,i.na))}${tg}</span><span class="pr"><bdi>${esc(pr)}</bdi></span>${ds?`<span class="ds">${esc(ds)}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}${hit.length?`<span class="has">${T('contains')}: ${esc(hit.map(AN).join(', '))}</span>`:''}${cart[k]?`<span class="qty">${T('inorder')}: ${cart[k]}</span>`:''}</button>`}).join('')
+    return `<button class="it${i.s?'':' out'}${changed===k?' flash':''}" type="button" data-k="${k}">${i.img?`<img class="thumb" src="${esc(i.img)}" alt="">`:''}<span class="nm">${esc(L(i.n,i.ne,i.na))}${tg}</span><span class="pr"><bdi>${esc(pr)}</bdi></span>${ds?`<span class="ds">${esc(ds)}</span>`:''}${meta?`<span class="meta">${meta}</span>`:''}${hit.length?`<span class="has">${T('contains')}: ${esc(hit.map(AN).join(', '))}</span>`:''}</button>`}).join('')
     :`<p class="empty">${T('emptyCat')}</p>`;
-}
-function renderBar(){
-  const n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.entries(cart).reduce((a,[k,q])=>a+items[k].p*q,0);
-  $('bar').hidden=!n;
-  $('barL').textContent=`${T('myorder')} (${n})`;
-  $('barR').textContent=tl(t);
 }
 function renderInfo(){
   $('upd').textContent=T('updated')+updated.toLocaleDateString(lang==='en'?'en-GB':lang==='ar'?'ar-u-nu-latn':'tr-TR',{day:'numeric',month:'long',year:'numeric'});
-  $('masaTxt').textContent=T('masa')+' '+masa;
   document.querySelectorAll('[data-tr]').forEach(e=>e.textContent=L(e.dataset.tr,e.dataset.en,e.dataset.ar));
-  document.querySelectorAll('[data-ph-tr]').forEach(e=>e.placeholder=L(e.dataset.phTr,e.dataset.phEn,e.dataset.phAr));
   document.querySelectorAll('#langs button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 }
-function renderAll(changed){renderTabs();renderChips();renderList(changed);renderBar();renderInfo()}
+function renderAll(changed){renderTabs();renderChips();renderList(changed);renderInfo()}
 
-function step(k,q){return `<span class="step"><button type="button" data-d="-1" data-k="${k}" aria-label="${T('minus')}">−</button><span>${q}</span><button type="button" data-d="1" data-k="${k}" aria-label="${T('plus')}">+</button></span>`}
 function openDetail(k){
-  open=k;const i=items[k],hit=new Set(i.a.filter(a=>avoid.has(a)));
+  const i=items[k],hit=new Set(i.a.filter(a=>avoid.has(a)));
   $('dBody').innerHTML=`${i.img?`<img class="thumb" src="${esc(i.img)}" alt="">`:''}<div class="dh"><h3 id="dT">${esc(L(i.n,i.ne,i.na))}</h3><b><bdi>${i.s?esc(tl(i.p)):T('soldout')}</bdi></b></div>${L(i.d,i.de,i.da)?`<p class="dsub">${esc(L(i.d,i.de,i.da))}</p>`:''}
   <div class="facts"><div class="fact"><small>${T('portion')}</small><b><bdi>${esc(POR(i.por)||'–')}</bdi></b></div><div class="fact"><small>${T('energy')}</small><b><bdi>${i.kcal!==''&&i.kcal!=null?esc(i.kcal)+' kcal':'–'}</bdi></b></div></div>
   <div class="dsec"><h4>${T('ing')}</h4><p>${esc(L(i.ing,i.inge,i.inga)||'–')}</p>
   <h4>${T('alg')}</h4>${i.a.length?`<div class="algs">${i.a.map(a=>`<span class="alg${hit.has(a)?' hit':''}">${esc(AN(a))}</span>`).join('')}</div>`:`<p class="none">${T('none')}</p>`}</div>`;
-  $('dFoot').innerHTML=i.s?(cart[k]?`${step(k,cart[k])}<button class="btn pri" type="button" data-close>${T('done')}</button>`:`<button class="btn" type="button" data-close>${T('close')}</button><button class="btn pri" type="button" id="addOne" data-k="${k}">${T('add')}</button>`):`<button class="btn pri" type="button" data-close>${T('close')}</button>`;
+  $('dFoot').innerHTML=`<button class="btn pri" type="button" data-close>${T('close')}</button>`;
   show('ovD');
-}
-function renderCart(){
-  const ks=Object.keys(cart).filter(k=>cart[k]>0);
-  const t=ks.reduce((a,k)=>a+items[k].p*cart[k],0);
-  $('cBody').innerHTML=ks.length?ks.map(k=>`<div class="cl"><span>${esc(L(items[k].n,items[k].ne,items[k].na))}</span>${step(k,cart[k])}<span class="p">${tl(items[k].p*cart[k])}</span></div>`).join('')+`<div class="tot"><span>${T('total')}</span><span>${tl(t)}</span></div>`:`<p class="empty">${T('emptyCart')}</p>`;
-  $('send').disabled=!ks.length;
-}
-function setQty(k,d){k=+k;const q=Math.max(0,(cart[k]||0)+d);if(q)cart[k]=q;else delete cart[k];renderList();renderBar();
-  if($('ovD').classList.contains('on')&&open===k)openDetail(k);if($('ovC').classList.contains('on'))renderCart()}
-function toast(msg){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;$('toastBox').replaceChildren(d);setTimeout(()=>d.remove(),3200)}
-function addEvent(e){events.unshift({...e,at:new Date(),done:false});renderBadge()}
-function renderBadge(){const u=Math.max(0,events.length-seen);[$('badge'),$('badge2')].forEach(b=>{b.hidden=!u;b.textContent=u})}
-function renderEvents(){
-  const hm=d=>d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
-  $('evs').innerHTML=events.length?events.map((e,x)=>`<div class="ev${e.done?' done':''}${x<events.length-seen?' new':''}"><header><span>Masa ${esc(e.masa)}: Sipariş</span><small>${hm(e.at)}</small></header>${e.type==='order'?`<ul>${e.lines.map(l=>`<li>${l.q} × ${esc(l.n)}</li>`).join('')}</ul>${e.note?`<small>Not: ${esc(e.note)}</small><br>`:''}<small>Toplam ${tl(e.total)}</small>`:''}${e.done?'':`<br><button class="btn" type="button" data-done="${x}">Tamamlandı</button>`}</div>`).join(''):'<p class="empty">Henüz sipariş yok. Menüden bir sipariş gönderin.</p>';
-  seen=events.length;renderBadge();
 }
 function renderGrid(){
   $('gb').innerHTML=items.map((i,k)=>`<tr><td class="c">${esc(CATS.find(c=>c.id===i.c)?.tr||i.c)}</td><td>${esc(i.n)}</td><td><input id="p${k}" data-k="${k}" type="number" inputmode="numeric" min="0" step="5" value="${i.p}" aria-label="${esc(i.n)} fiyatı"></td><td><select id="s${k}" data-k="${k}" aria-label="${esc(i.n)} durumu"><option value="1"${i.s?' selected':''}>Var</option><option value="0"${i.s?'':' selected'}>Tükendi</option></select></td><td>${esc(i.kcal)}</td><td class="c">${esc(i.a.map(a=>ALG[a]?.[0]||a).join('; '))}</td></tr>`).join('');
 }
 let lastFocus=null;
 function show(id){if(!document.querySelector('.ov.on'))lastFocus=document.activeElement;document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));$(id).classList.add('on');$(id).querySelector('[data-close],button')?.focus()}
-function hide(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));open=null;lastFocus?.focus?.()}
-function panelTab(p){document.querySelectorAll('.ptab').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$('pSheet').hidden=p!=='sheet';$('pWaiter').hidden=p!=='waiter';if(p==='waiter')renderEvents();else renderGrid()}
+function hide(){document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));lastFocus?.focus?.()}
 
 function parseCsv(t){
   const rows=[];let r=[],f='',q=false;
@@ -370,32 +305,19 @@ function parseCsv(t){
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=b.dataset.c;renderTabs();renderList()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const a=b.dataset.a;avoid.has(a)?avoid.delete(a):avoid.add(a);renderChips();renderList()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)openDetail(+b.dataset.k)});
-$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;renderAll();if($('ovC').classList.contains('on'))renderCart()});
+$('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;renderAll()});
 document.addEventListener('click',e=>{
-  const s=e.target.closest('.step button');if(s){setQty(s.dataset.k,+s.dataset.d);return}
-  if(e.target.closest('#addOne')){const k=+e.target.closest('#addOne').dataset.k;setQty(k,1);hide();toast(T('added'));return}
   if(e.target.closest('[data-close]')){hide();return}
   if(e.target.classList.contains('ov')){hide();return}
-  const d=e.target.closest('[data-done]');if(d){events[+d.dataset.done].done=true;renderEvents();return}
-  const p=e.target.closest('.ptab');if(p){panelTab(p.dataset.p);return}
 });
-$('openCart').addEventListener('click',()=>{renderCart();show('ovC')});
-$('send').addEventListener('click',()=>{
-  const ks=Object.keys(cart);if(!ks.length)return;
-  const lines=ks.map(k=>({n:items[k].n,q:cart[k]})),total=ks.reduce((a,k)=>a+items[k].p*cart[k],0);
-  addEvent({type:'order',masa,lines,total,note:$('note').value.trim()});
-  cart={};$('note').value='';hide();renderList();renderBar();
-  toast(T('sent'));
-});
-$('openPanel').addEventListener('click',()=>{panelTab(events.length>seen?'waiter':'sheet');show('ovP')});
+$('openPanel').addEventListener('click',()=>{renderGrid();show('ovP')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.ov.on'))hide()});
 $('gb').addEventListener('input',e=>{
   const k=+e.target.dataset.k;if(isNaN(k))return;
   if(e.target.tagName==='INPUT'){const v=parseFloat(e.target.value);if(!(v>=0))return;items[k].p=v}else items[k].s=+e.target.value;
-  if(!items[k].s)delete cart[k];
   updated=new Date();cur=items[k].c;renderAll(k);
 });
-$('rst').addEventListener('click',()=>{items=BASE.map(toObj);cart={};events=[];seen=0;avoid.clear();updated=new Date(2026,11,9);renderGrid();renderAll();renderBadge();if(!$('pWaiter').hidden)renderEvents()});
+$('rst').addEventListener('click',()=>{items=BASE.map(toObj);avoid.clear();updated=new Date(2026,11,9);renderGrid();renderAll();});
 renderAll();
 if(CFG.sheetCsv){fetch(CFG.sheetCsv).then(r=>r.text()).then(t=>{const x=parseCsv(t);if(x.length){items=x;updated=new Date();if(!items.some(i=>i.c===cur))cur=items[0].c;renderAll()}}).catch(()=>{})}
 }
